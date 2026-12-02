@@ -44,13 +44,6 @@ img { max-width: 100%; }
   padding: clamp(1.25rem, 3vw, 3.5rem) clamp(1.25rem, 5vw, 6rem) clamp(1rem, 2vw, 2rem);
   isolation: isolate;
 }
-.hero-motif {
-  position: absolute;
-  inset: 0;
-  background: url("assets/cover-motif.png") right -4vw top -6vh / min(70vw, 1100px) auto no-repeat;
-  opacity: .16;
-  z-index: -1;
-}
 .hero-glow {
   position: absolute;
   inset: 0;
@@ -335,7 +328,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--periwinkle); bo
   .hero-head { padding-top: 2.25rem; }
   .hero h1 { font-size: max(2.6rem, 12vw); white-space: normal; }
   .qr-card { display: none; }
-  .hero-motif { background-size: 140vw auto; background-position: left 10% top -2rem; opacity: .1; }
   .lede { margin-bottom: 1.5rem; }
   .prize { flex: 1 1 140px; }
   .hero-foot { flex-direction: column; align-items: stretch; }
