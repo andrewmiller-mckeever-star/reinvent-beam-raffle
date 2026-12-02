@@ -10,7 +10,7 @@ const ENTRIES = 'Entries';
 const DASHBOARD = 'Dashboard';
 const WINNERS = 'Winners';
 const PRIZES = [
-  'Grand prize: $5,000',
+  'Grand prize: $2,500',
   'Runner-up: $500',
   'Runner-up: $500',
   'Runner-up: $500',
@@ -24,6 +24,7 @@ const FIELDS = [
   ['email', 'Email'],
   ['company', 'Company'],
   ['role', 'Role'],
+  ['role_other', 'Role (other)'],
   ['models', 'Models used'],
   ['models_other', 'Models (other)'],
   ['providers', 'Inference providers'],
@@ -36,8 +37,11 @@ const FIELDS = [
   ['monthly_tokens', 'Monthly token volume'],
   ['priorities', 'Top priorities'],
   ['cloud', 'Cloud'],
-  ['web_data', 'Needs live web data'],
-  ['evaluating', 'Evaluating new providers'],
+  ['cloud_other', 'Cloud (other)'],
+  ['web_data', 'Uses live web data'],
+  ['web_capabilities', 'Web data needed'],
+  ['web_capabilities_other', 'Web data (other)'],
+  ['evaluating', 'Evaluating new providers or models'],
   ['follow_up', 'Wants follow-up call'],
   ['pain_point', 'Biggest pain point'],
   ['rules_agreed', 'Agreed to rules'],
@@ -53,7 +57,7 @@ const COL = Object.fromEntries(FIELDS.map(([key], i) => [key, i + 1]));
 const BREAKDOWNS = [
   ['monthly_spend', 'Monthly inference spend', true, ['Under $1K', '$1K–10K', '$10K–50K', '$50K–250K', '$250K–1M', '$1M+', "I don't know"]],
   ['monthly_tokens', 'Monthly token volume', true, ['Under 100M', '100M–1B', '1B–10B', '10B–100B', '100B+', "I don't know"]],
-  ['evaluating', 'Evaluating new providers', true, ['Now', 'Within 3 months', 'In 6+ months', 'Not looking']],
+  ['evaluating', 'Evaluating new providers or models', true, ['Now', 'Within 3 months', 'In 6+ months', 'Not looking']],
   ['role', 'Role', true, ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Product', 'Data / analytics', 'Other']],
   ['models', 'Models used', false, ['Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'Grok (xAI)', 'Llama / Muse (Meta)', 'Qwen', 'DeepSeek', 'Kimi', 'GLM', 'MiniMax', 'Mistral', 'gpt-oss', 'Beam', 'Other']],
   ['providers', 'Inference providers', false, ['OpenAI API', 'Anthropic API', 'Google Vertex / Gemini API', 'AWS Bedrock', 'Azure', 'OpenRouter or another router', 'Together, Fireworks, Baseten, or similar', 'Self-hosted (vLLM, SGLang)', 'Other']],
@@ -61,7 +65,8 @@ const BREAKDOWNS = [
   ['workflows', 'Top token-spend workflows', false, ['Coding agents', 'RAG / internal search', 'Web research agents', 'Customer support / chat', 'Document and data extraction', 'Background automation agents', 'Evals, synthetic data, or RL', 'Content generation', 'Other']],
   ['priorities', 'Top priorities', false, ['Lower cost', 'Lower latency', 'Higher rate limits', 'Model quality', 'Zero data retention', 'US hosting / compliance', 'Uptime and failover', 'Open-weight models']],
   ['cloud', 'Cloud', true, ['AWS', 'Google Cloud', 'Azure', 'Multi-cloud', 'On-prem', 'Other']],
-  ['web_data', 'Needs live web data', true, ['Yes', 'No', 'Not sure']],
+  ['web_data', 'Uses live web data', true, ['Yes, today', 'Not yet, but we need it', 'No', 'Not sure']],
+  ['web_capabilities', 'Web data needed', false, ['Web search', 'Page fetching and extraction', 'News', 'People search', 'Company data', 'Knowledge and entity facts', 'Deep research', 'Financial data', 'Other']],
 ];
 
 function onOpen() {

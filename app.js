@@ -1,7 +1,7 @@
 (() => {
   const OPTIONS = {
     role: {
-      q: 'Your role', type: 'radio', required: true,
+      q: 'Your role', type: 'radio', required: true, other: 'Your role',
       options: ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Product', 'Data / analytics', 'Other'],
     },
     models: {
@@ -17,11 +17,11 @@
       options: ['Claude Code', 'Codex', 'Cursor', 'GitHub Copilot', 'Factory Droid', 'Windsurf', 'Cline / Roo / OpenCode', 'Agent framework (LangGraph, CrewAI, Agents SDK)', 'Custom in-house', 'None yet', 'Other'],
     },
     cloud: {
-      q: 'Primary cloud', type: 'radio',
+      q: 'Primary cloud', type: 'radio', other: 'Which cloud?',
       options: ['AWS', 'Google Cloud', 'Azure', 'Multi-cloud', 'On-prem', 'Other'],
     },
     workflows: {
-      q: 'Which workflows use the most tokens?', hint: 'Pick up to 3', type: 'checkbox', max: 3, other: 'Which other workflows?',
+      q: 'Which workflows use the most tokens?', hint: 'Pick any', type: 'checkbox', other: 'Which other workflows?',
       options: ['Coding agents', 'RAG / internal search', 'Web research agents', 'Customer support / chat', 'Document and data extraction', 'Background automation agents', 'Evals, synthetic data, or RL', 'Content generation', 'Other'],
     },
     monthly_spend: {
@@ -33,15 +33,19 @@
       options: ['Under 100M', '100M–1B', '1B–10B', '10B–100B', '100B+', "I don't know"],
     },
     priorities: {
-      q: 'What matters most when you pick a provider?', hint: 'Pick up to 2', type: 'checkbox', max: 2,
+      q: 'What matters most when you pick a provider?', hint: 'Pick any', type: 'checkbox',
       options: ['Lower cost', 'Lower latency', 'Higher rate limits', 'Model quality', 'Zero data retention', 'US hosting / compliance', 'Uptime and failover', 'Open-weight models'],
     },
     web_data: {
-      q: 'Do your agents need live web data?', type: 'radio',
-      options: ['Yes', 'No', 'Not sure'],
+      q: 'Do your agents use live web data?', type: 'radio',
+      options: ['Yes, today', 'Not yet, but we need it', 'No', 'Not sure'],
+    },
+    web_capabilities: {
+      q: 'Which web data would help your agents?', hint: 'Pick any', type: 'checkbox', other: 'What else?',
+      options: ['Web search', 'Page fetching and extraction', 'News', 'People search', 'Company data', 'Knowledge and entity facts', 'Deep research', 'Financial data', 'Other'],
     },
     evaluating: {
-      q: 'Are you evaluating new inference providers?', type: 'radio',
+      q: 'Are you evaluating new inference providers or models?', type: 'radio',
       options: ['Now', 'Within 3 months', 'In 6+ months', 'Not looking'],
     },
     follow_up: {
@@ -120,9 +124,6 @@
   function syncGroup(host, def) {
     const inputs = [...host.querySelectorAll('.chips input')];
     const checked = inputs.filter((i) => i.checked);
-    if (def.max) {
-      inputs.forEach((i) => { i.disabled = !i.checked && checked.length >= def.max; });
-    }
     const other = host.querySelector('.other-input');
     if (other) {
       const show = checked.some((i) => i.value === 'Other');
