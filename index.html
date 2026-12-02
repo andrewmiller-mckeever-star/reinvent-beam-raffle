@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Win $5,000 of Beam inference | You.com × Reflection at AWS re:Invent</title>
+  <meta name="description" content="Enter to win $5,000 of Reflection Beam inference on the You.com Inference Router. Five runner-up prizes of $500. AWS re:Invent 2026.">
+  <meta property="og:title" content="Win $5,000 of Beam inference">
+  <meta property="og:description" content="You.com × Reflection raffle at AWS re:Invent 2026. One grand prize of $5,000 and five $500 prizes in Beam inference.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="assets/mark-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-motif" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <nav class="brandbar">
+      <div class="brands">
+        <img src="assets/logo-wordmark-white.png" alt="You.com" class="logo-you">
+        <span class="brand-x" aria-hidden="true">×</span>
+        <span class="logo-reflection">Reflection</span>
+      </div>
+      <div class="event">AWS re:Invent 2026</div>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">re:Invent inference raffle</p>
+        <h1>Win <span class="accent">$5,000</span> of Beam inference</h1>
+        <p class="lede">Reflection's Beam is a 501B open-weight model built for agentic coding. Run it on the You.com Inference Router: one OpenAI-compatible API, zero data retention, 100% US hosted.</p>
+        <div class="prizes">
+          <div class="prize prize-grand">
+            <div class="prize-amt">$5,000</div>
+            <div class="prize-label">Grand prize<br>1 winner</div>
+          </div>
+          <div class="prize">
+            <div class="prize-amt">$500</div>
+            <div class="prize-label">Runner-up prizes<br>5 winners</div>
+          </div>
+        </div>
+        <p class="hook">$5,000 runs about 12.5B Beam output tokens at today's list price.</p>
+      </div>
+
+      <aside class="qr-card" aria-label="Scan to enter">
+        <img src="assets/qr.svg" alt="QR code that opens this raffle entry form" class="qr" width="400" height="400">
+        <p class="qr-title">Scan to enter</p>
+        <p class="qr-sub">About 60 seconds on your phone</p>
+      </aside>
+    </div>
+
+    <div class="hero-foot">
+      <p class="dates"><strong>Entries close Fri, Dec 4</strong> at 11:59 PM PT <span class="sep">|</span> Winners drawn Mon, Dec 8</p>
+      <a href="#enter" class="cta cta-scroll">Enter the raffle <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="fine-print">No purchase necessary. 18+. Void where prohibited. See the <a href="rules.html">official rules</a>. Not sponsored by or affiliated with Amazon Web Services.</p>
+  </header>
+
+  <main id="enter" class="entry">
+    <div class="entry-inner">
+      <div class="entry-head">
+        <p class="eyebrow">Enter the raffle</p>
+        <h2>Tell us how you run inference today</h2>
+        <p class="entry-sub">Only the first section is required. The rest helps us show you where Beam fits. <span class="prize-pill">$5,000 grand prize · 5 × $500</span></p>
+      </div>
+
+      <form id="raffle" novalidate>
+        <fieldset class="card">
+          <legend><span class="step">1</span> About you <span class="req-note">Required</span></legend>
+          <div class="field-grid">
+            <label class="field" data-field="name">
+              <span class="field-label">Name</span>
+              <input name="name" autocomplete="name" required maxlength="120">
+              <span class="field-error">Please add your name.</span>
+            </label>
+            <label class="field" data-field="email">
+              <span class="field-label">Work email</span>
+              <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required maxlength="200">
+              <span class="field-error">Please add a valid email. This is how we contact winners.</span>
+            </label>
+            <label class="field" data-field="company">
+              <span class="field-label">Company</span>
+              <input name="company" autocomplete="organization" required maxlength="160">
+              <span class="field-error">Please add your company.</span>
+            </label>
+          </div>
+          <div data-group="role"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><span class="step">2</span> Your stack</legend>
+          <div data-group="models"></div>
+          <div data-group="providers"></div>
+          <div data-group="harnesses"></div>
+          <div data-group="cloud"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><span class="step">3</span> Your token spend</legend>
+          <div data-group="workflows"></div>
+          <div data-group="monthly_spend"></div>
+          <div data-group="monthly_tokens"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><span class="step">4</span> What matters to you</legend>
+          <div data-group="priorities"></div>
+          <div data-group="web_data"></div>
+          <div data-group="evaluating"></div>
+          <div data-group="follow_up"></div>
+          <label class="field">
+            <span class="field-label">What's the biggest pain in your inference setup today? <span class="hint">Optional</span></span>
+            <textarea name="pain_point" rows="3" maxlength="1000" placeholder="Rate limits, cost, latency, outages, model gaps..."></textarea>
+          </label>
+        </fieldset>
+
+        <div class="consent card">
+          <label class="check" data-field="rules_agreed">
+            <input type="checkbox" name="rules_agreed" value="Yes" required>
+            <span>I'm 18 or older and agree to the <a href="rules.html" target="_blank" rel="noopener">official rules</a>. <span class="req-inline">Required</span></span>
+          </label>
+          <p class="field-error check-error">Please agree to the official rules to enter.</p>
+          <label class="check">
+            <input type="checkbox" name="contact_ok" value="Yes">
+            <span>You.com and Reflection may contact me about Beam and the Inference Router.</span>
+          </label>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <button type="submit" class="cta submit">Enter the raffle</button>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="privacy">We use your answers to run the raffle and understand inference needs. See the <a href="https://you.com/privacy" target="_blank" rel="noopener">You.com privacy policy</a>.</p>
+      </form>
+
+      <div id="thanks" class="card thanks" hidden tabindex="-1">
+        <p class="eyebrow">Entry received</p>
+        <h2>You're in<span id="thanks-name"></span>.</h2>
+        <p>Winners are drawn Monday, Dec 8 and notified by email. One entry per person.</p>
+        <p class="queued" hidden>You're offline right now. Your entry is saved on this device and sends as soon as you reconnect, so keep this page open for a minute.</p>
+        <a class="cta" href="https://you.com/product/inference-router/models/beam-501b-a23b?utm_source=reinvent26&amp;utm_medium=raffle" target="_blank" rel="noopener">See Beam on the Inference Router</a>
+      </div>
+    </div>
+
+    <footer class="site-foot">
+      <img src="assets/mark-white.png" alt="" width="20" height="20">
+      <span>You.com × Reflection · AWS re:Invent 2026 · <a href="rules.html">Official rules</a></span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
