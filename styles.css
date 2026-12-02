@@ -83,25 +83,29 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 
+.hero-head { padding-top: clamp(1.25rem, 3vh, 3rem); }
 .hero-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(2rem, 5vw, 7rem);
-  padding: clamp(1.5rem, 3vw, 3rem) 0;
+  padding: clamp(1rem, 2.5vh, 2.5rem) 0;
 }
+/* One line edge to edge: the headline renders ~9.08em wide, and the hero's side padding
+   is min(5vw, 6rem) each side; dividing by 9.3 leaves room for a scrollbar. */
 .hero h1 {
-  margin: 0 0 1.25rem;
+  margin: 0;
   font-weight: 400;
-  font-size: clamp(2.6rem, 6vw, 7rem);
+  font-size: calc((100vw - 2 * min(5vw, 6rem)) / 9.3);
   line-height: 1.02;
   letter-spacing: -.03em;
+  white-space: nowrap;
 }
 .hero h1 .accent { font-weight: 600; color: var(--lavender); }
 .lede {
   margin: 0 0 2rem;
-  max-width: 40ch;
+  max-width: 46ch;
   font-size: clamp(1rem, 1.45vw, 1.6rem);
   color: #d4d4dc;
   font-weight: 400;
@@ -155,7 +159,7 @@ img { max-width: 100%; }
 
 .qr-card {
   justify-self: end;
-  width: min(100%, clamp(260px, 30vw, 520px));
+  width: clamp(200px, 17vw, 340px);
   padding: clamp(1rem, 1.6vw, 1.75rem);
   border-radius: calc(var(--radius) * 1.5);
   background: var(--white);
@@ -327,7 +331,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--periwinkle); bo
 /* ---------- Phones: they already scanned, so skip the QR and keep the hero short ---------- */
 @media (max-width: 860px) {
   .hero { min-height: auto; padding-bottom: 1.5rem; }
-  .hero-grid { grid-template-columns: 1fr; padding: 2.25rem 0 1.5rem; }
+  .hero-grid { grid-template-columns: 1fr; padding: 1.25rem 0 1.5rem; }
+  .hero-head { padding-top: 2.25rem; }
+  .hero h1 { font-size: max(2.6rem, 12vw); white-space: normal; }
   .qr-card { display: none; }
   .hero-motif { background-size: 140vw auto; background-position: left 10% top -2rem; opacity: .1; }
   .lede { margin-bottom: 1.5rem; }
