@@ -175,18 +175,6 @@ img { max-width: 100%; }
 .entry-inner { max-width: 760px; margin: 0 auto; }
 .entry-head h2 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
 .entry-sub { margin: 0 0 1.75rem; color: #c8c8d0; }
-.prize-pill {
-  display: inline-block;
-  margin-top: .5rem;
-  padding: .2em .75em;
-  border-radius: 999px;
-  background: rgba(36, 62, 226, .25);
-  border: 1px solid rgba(138, 153, 243, .5);
-  color: var(--white);
-  font-size: .85rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
 .card {
   margin: 0 0 1rem;
