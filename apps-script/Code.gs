@@ -160,6 +160,20 @@ function buildDashboard() {
   sheet.setColumnWidth(2, 90);
 }
 
+// Removes rows submitted with ?src=test (marked "TEST ENTRY"). Real entries are untouched.
+function deleteTestEntries() {
+  const sheet = ss_().getSheetByName(ENTRIES);
+  const values = sheet.getDataRange().getValues();
+  let removed = 0;
+  for (let r = values.length - 1; r >= 1; r--) {
+    if (values[r][COL.excluded - 1] !== 'TEST ENTRY') continue;
+    // Sheets refuses to delete the last non-frozen row, so clear it instead.
+    if (sheet.getLastRow() <= 2) sheet.getRange(r + 1, 1, 1, sheet.getLastColumn()).clearContent();
+    else sheet.deleteRow(r + 1);
+    removed++;
+  }
+  Logger.log(`Removed ${removed} test entr${removed === 1 ? 'y' : 'ies'}.`);
+}
 function drawWinners() {
   const winners = getOrCreate_(WINNERS);
   if (winners.getLastRow() > 1 && !confirm_('Winners were already drawn. Draw a new full set below the existing rows?')) return;

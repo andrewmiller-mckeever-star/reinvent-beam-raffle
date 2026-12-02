@@ -36,6 +36,7 @@ If you edit `Code.gs` later, use **Deploy > Manage deployments > Edit > New vers
 Open the Apps Script project, pick the function in the dropdown, and click **Run**:
 
 - `drawWinners` picks 1 grand prize and 5 runner-up winners from eligible entries (first entry per email, agreed to rules, "Exclude from drawing" blank).
+- `deleteTestEntries` removes rows sent with `?src=test` (marked TEST ENTRY).
 - `drawAlternate` picks a replacement who hasn't already won.
 
 Put any text in the "Exclude from drawing" column to remove someone (for example, a government employee or a You.com employee). Test entries are excluded automatically.
