@@ -26,12 +26,17 @@ Entries go to the Google Sheet "re:Invent 2026 Beam Raffle | Entries" through a 
 
 If you edit `Code.gs` later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
 
+## Live setup
+
+- Web app (in `config.js`): deployed from the Apps Script project [here](https://script.google.com/home/projects/1LGj1BUZLCNBclhBGPd-OapABRfyw0mEXbJw3nbQDlQpP-MBlQZcN_Mf4/edit), Execute as Me, access Anyone.
+- The script opens the Sheet by ID (`SHEET_ID` in `Code.gs`), so it works even though it isn't bound to the Sheet. Because it isn't bound, the Sheet has no **Raffle** menu.
+
 ## Drawing winners
 
-Reload the Sheet and use the **Raffle** menu:
+Open the Apps Script project, pick the function in the dropdown, and click **Run**:
 
-- **Draw winners** picks 1 grand prize and 5 runner-up winners from eligible entries (first entry per email, agreed to rules, "Exclude from drawing" blank).
-- **Draw one alternate** picks a replacement who hasn't already won.
+- `drawWinners` picks 1 grand prize and 5 runner-up winners from eligible entries (first entry per email, agreed to rules, "Exclude from drawing" blank).
+- `drawAlternate` picks a replacement who hasn't already won.
 
 Put any text in the "Exclude from drawing" column to remove someone (for example, a government employee or a You.com employee). Test entries are excluded automatically.
 
