@@ -51,35 +51,23 @@ const FIELDS = [
   ['user_agent', 'User agent'],
   ['duplicate', 'Duplicate email'],
   ['excluded', 'Exclude from drawing'],
+  // Appended last so rows captured before this column existed stay aligned.
+  ['priorities_other', 'Priorities (other)'],
 ];
 const COL = Object.fromEntries(FIELDS.map(([key], i) => [key, i + 1]));
 
 // Option values must match OPTIONS in the website's app.js, or the dashboard counts miss them.
 const BREAKDOWNS = [
-  ['monthly_spend', 'Monthly inference spend', true, ['Under $1K', '$1K–10K', '$10K–50K', '$50K–250K', '$250K–1M', '$1M+', "I don't know"]],
-  ['monthly_tokens', 'Monthly token volume', true, ['Under 100M', '100M–1B', '1B–10B', '10B–100B', '100B+', "I don't know"]],
-  ['evaluating', 'Evaluating new providers or models', true, ['Now', 'Within 3 months', 'In 6+ months', 'Not looking']],
-  ['role', 'Role', true, ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Product', 'Data / analytics', 'Other']],
-  ['models', 'Models used', false, ['Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'Grok (xAI)', 'Llama / Muse (Meta)', 'Qwen', 'DeepSeek', 'Kimi', 'GLM', 'MiniMax', 'Mistral', 'gpt-oss', 'Beam', 'Other']],
-  ['providers', 'Inference providers', false, ['OpenAI API', 'Anthropic API', 'Google Vertex / Gemini API', 'AWS Bedrock', 'Azure', 'OpenRouter or another router', 'Together, Fireworks, Baseten, or similar', 'Self-hosted (vLLM, SGLang)', 'Other']],
-  ['harnesses', 'Harness / agent tools', false, ['Claude Code', 'Codex', 'Cursor', 'GitHub Copilot', 'Factory Droid', 'Windsurf', 'Cline / Roo / OpenCode', 'Agent framework (LangGraph, CrewAI, Agents SDK)', 'Custom in-house', 'None yet', 'Other']],
-  ['workflows', 'Top token-spend workflows', false, ['Coding agents', 'RAG / internal search', 'Web research agents', 'Customer support / chat', 'Document and data extraction', 'Background automation agents', 'Evals, synthetic data, or RL', 'Content generation', 'Other']],
-  ['priorities', 'Top priorities', false, ['Lower cost', 'Lower latency', 'Higher rate limits', 'Model quality', 'Zero data retention', 'US hosting / compliance', 'Uptime and failover', 'Open-weight models']],
-  ['cloud', 'Cloud', true, ['AWS', 'Google Cloud', 'Azure', 'Multi-cloud', 'On-prem', 'Other']],
+  ['monthly_spend', 'Monthly inference spend', true, ['Under $10K', '$10K–100K', '$100K–1M', '$1M+', "I don't know"]],
+  ['monthly_tokens', 'Monthly token volume', true, ['Under 1B', '1B–10B', '10B–100B', '100B+', "I don't know"]],
+  ['role', 'Role', true, ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Other']],
+  ['models', 'Models used', false, ['Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'Open-weight (Qwen, DeepSeek, Kimi, GLM)', 'Other']],
+  ['providers', 'Inference providers', false, ['Model lab APIs (OpenAI, Anthropic, Google)', 'AWS Bedrock', 'OpenRouter or another router', 'Self-hosted or GPU cloud', 'Other']],
+  ['harnesses', 'Harness / agent tools', false, ['Claude Code', 'Codex', 'Cursor', 'Custom in-house', 'Other']],
+  ['workflows', 'Top token-spend workflows', false, ['Coding agents', 'RAG / search', 'Customer support / chat', 'Document and data extraction', 'Other']],
+  ['priorities', 'Top priorities', false, ['Lower cost', 'Lower latency', 'Model quality', 'Zero data retention', 'Other']],
   ['web_data', 'Uses live web data', true, ['Yes, today', 'Not yet, but we need it', 'No', 'Not sure']],
-  ['web_capabilities', 'Web data needed', false, ['Web search', 'Page fetching and extraction', 'News', 'People search', 'Company data', 'Knowledge and entity facts', 'Deep research', 'Financial data', 'Other']],
 ];
-
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('Raffle')
-    .addItem('Draw winners (1 grand + 5 runner-up)', 'drawWinners')
-    .addItem('Draw one alternate', 'drawAlternate')
-    .addSeparator()
-    .addItem('Rebuild dashboard', 'buildDashboard')
-    .addToUi();
-}
-
 function setup() {
   const ss = ss_();
   let sheet = ss.getSheetByName(ENTRIES);
@@ -93,6 +81,16 @@ function setup() {
   getOrCreate_(WINNERS);
   buildDashboard();
 }
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Raffle')
+    .addItem('Draw winners (1 grand + 5 runner-up)', 'drawWinners')
+    .addItem('Draw one alternate', 'drawAlternate')
+    .addSeparator()
+    .addItem('Rebuild dashboard', 'buildDashboard')
+    .addToUi();
+}
+
 
 function doGet() {
   const sheet = ss_().getSheetByName(ENTRIES);
@@ -144,7 +142,6 @@ function buildDashboard() {
     ['Unique emails', `=IFERROR(COUNTUNIQUE(${ref('email')}),0)`],
     ['Want a follow-up call', `=COUNTIF(${ref('follow_up')},"Yes")`],
     ['OK to contact', `=COUNTIF(${ref('contact_ok')},"Yes")`],
-    ['Evaluating now', `=COUNTIF(${ref('evaluating')},"Now")`],
     ['', ''],
   ];
   const headerRows = [1];

@@ -2,58 +2,45 @@
   const OPTIONS = {
     role: {
       q: 'Your role', type: 'radio', required: true, other: 'Your role',
-      options: ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Product', 'Data / analytics', 'Other'],
+      options: ['Software engineer', 'AI/ML engineer', 'Engineering leader', 'Founder / executive', 'Other'],
     },
     models: {
       q: 'Which models do you use today?', hint: 'Pick any', type: 'checkbox', other: 'Which other models?',
-      options: ['Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'Grok (xAI)', 'Llama / Muse (Meta)', 'Qwen', 'DeepSeek', 'Kimi', 'GLM', 'MiniMax', 'Mistral', 'gpt-oss', 'Beam', 'Other'],
+      options: ['Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'Open-weight (Qwen, DeepSeek, Kimi, GLM)', 'Other'],
     },
     providers: {
       q: 'Where do you run inference?', hint: 'Pick any', type: 'checkbox', other: 'Which other providers?',
-      options: ['OpenAI API', 'Anthropic API', 'Google Vertex / Gemini API', 'AWS Bedrock', 'Azure', 'OpenRouter or another router', 'Together, Fireworks, Baseten, or similar', 'Self-hosted (vLLM, SGLang)', 'Other'],
+      options: ['Model lab APIs (OpenAI, Anthropic, Google)', 'AWS Bedrock', 'OpenRouter or another router', 'Self-hosted or GPU cloud', 'Other'],
     },
     harnesses: {
       q: 'Which harness or agent tools does your team use?', hint: 'Pick any', type: 'checkbox', other: 'Which other tools?',
-      options: ['Claude Code', 'Codex', 'Cursor', 'GitHub Copilot', 'Factory Droid', 'Windsurf', 'Cline / Roo / OpenCode', 'Agent framework (LangGraph, CrewAI, Agents SDK)', 'Custom in-house', 'None yet', 'Other'],
-    },
-    cloud: {
-      q: 'Primary cloud', type: 'radio', other: 'Which cloud?',
-      options: ['AWS', 'Google Cloud', 'Azure', 'Multi-cloud', 'On-prem', 'Other'],
+      options: ['Claude Code', 'Codex', 'Cursor', 'Custom in-house', 'Other'],
     },
     workflows: {
       q: 'Which workflows use the most tokens?', hint: 'Pick any', type: 'checkbox', other: 'Which other workflows?',
-      options: ['Coding agents', 'RAG / internal search', 'Web research agents', 'Customer support / chat', 'Document and data extraction', 'Background automation agents', 'Evals, synthetic data, or RL', 'Content generation', 'Other'],
+      options: ['Coding agents', 'RAG / search', 'Customer support / chat', 'Document and data extraction', 'Other'],
     },
     monthly_spend: {
       q: 'Monthly inference spend', type: 'radio',
-      options: ['Under $1K', '$1K–10K', '$10K–50K', '$50K–250K', '$250K–1M', '$1M+', "I don't know"],
+      options: ['Under $10K', '$10K–100K', '$100K–1M', '$1M+', "I don't know"],
     },
     monthly_tokens: {
       q: 'Monthly token volume', hint: 'Best guess is fine', type: 'radio',
-      options: ['Under 100M', '100M–1B', '1B–10B', '10B–100B', '100B+', "I don't know"],
+      options: ['Under 1B', '1B–10B', '10B–100B', '100B+', "I don't know"],
     },
     priorities: {
-      q: 'What matters most when you pick a provider?', hint: 'Pick any', type: 'checkbox',
-      options: ['Lower cost', 'Lower latency', 'Higher rate limits', 'Model quality', 'Zero data retention', 'US hosting / compliance', 'Uptime and failover', 'Open-weight models'],
+      q: 'What matters most when you pick a provider?', hint: 'Pick any', type: 'checkbox', other: 'What else matters?',
+      options: ['Lower cost', 'Lower latency', 'Model quality', 'Zero data retention', 'Other'],
     },
     web_data: {
       q: 'Do your agents use live web data?', type: 'radio',
       options: ['Yes, today', 'Not yet, but we need it', 'No', 'Not sure'],
-    },
-    web_capabilities: {
-      q: 'Which web data would help your agents?', hint: 'Pick any', type: 'checkbox', other: 'What else?',
-      options: ['Web search', 'Page fetching and extraction', 'News', 'People search', 'Company data', 'Knowledge and entity facts', 'Deep research', 'Financial data', 'Other'],
-    },
-    evaluating: {
-      q: 'Are you evaluating new inference providers or models?', type: 'radio',
-      options: ['Now', 'Within 3 months', 'In 6+ months', 'Not looking'],
     },
     follow_up: {
       q: 'Want a short call about Beam on the Inference Router?', type: 'radio',
       options: ['Yes', 'No'],
     },
   };
-
   const cfg = window.RAFFLE_CONFIG || {};
   const params = new URLSearchParams(location.search);
   const booth = params.has('booth');
