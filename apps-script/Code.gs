@@ -6,6 +6,7 @@
  *   2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
  *   3. Copy the /exec URL into config.js on the website.
  */
+const SHEET_ID = '1L3SaGp-d-5tocGvPqQaVY63FcltqjGVBu17-Ub5EXsE';
 const ENTRIES = 'Entries';
 const DASHBOARD = 'Dashboard';
 const WINNERS = 'Winners';
@@ -80,7 +81,7 @@ function onOpen() {
 }
 
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sheet = ss.getSheetByName(ENTRIES);
   if (!sheet) {
     sheet = ss.getSheets()[0];
@@ -94,7 +95,7 @@ function setup() {
 }
 
 function doGet() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(ENTRIES);
+  const sheet = ss_().getSheetByName(ENTRIES);
   return json_({ ok: true, entries: sheet ? Math.max(sheet.getLastRow() - 1, 0) : 0 });
 }
 
@@ -109,7 +110,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sheet = SpreadsheetApp.getActive().getSheetByName(ENTRIES);
+    const sheet = ss_().getSheetByName(ENTRIES);
     const email = String(p.email).trim().toLowerCase();
     const lastRow = sheet.getLastRow();
     let duplicate = false;
@@ -189,7 +190,7 @@ function drawAlternate() {
 
 // One entry per email (the first one), must have agreed to the rules, and not manually excluded.
 function eligiblePool_(skipEmails) {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(ENTRIES);
+  const sheet = ss_().getSheetByName(ENTRIES);
   const values = sheet.getDataRange().getValues().slice(1);
   const seen = new Set(skipEmails);
   const pool = [];
@@ -205,7 +206,7 @@ function eligiblePool_(skipEmails) {
 }
 
 function winnerEmails_() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(WINNERS);
+  const sheet = ss_().getSheetByName(WINNERS);
   if (!sheet || sheet.getLastRow() < 2) return [];
   return sheet.getRange(2, 5, sheet.getLastRow() - 1, 1).getValues().map(([v]) => String(v).trim().toLowerCase());
 }
@@ -226,8 +227,13 @@ function shuffle_(arr) {
   }
 }
 
+// Opened by ID so the script works whether or not it is bound to the Sheet.
+function ss_() {
+  return SpreadsheetApp.openById(SHEET_ID);
+}
+
 function getOrCreate_(name) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   return ss.getSheetByName(name) || ss.insertSheet(name);
 }
 
